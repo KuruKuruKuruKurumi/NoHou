@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://c4dywns48boyv"]
+
+[ext_resource type="Script" path="res://scripts/ar11.gd" id="1_mfygy"]
+[ext_resource type="Texture2D" uid="uid://duu7u8ppfw0ev" path="res://media/deadto.png" id="2_0yfai"]
+[ext_resource type="Texture2D" uid="uid://cc0mqb742cxme" path="res://media/rin_egoista.png" id="2_tqq7k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eym61"]
+radius = 34.1321
+
+[node name="c6r5" type="Area2D"]
+script = ExtResource("1_mfygy")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.7
+autostart = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(0, -13.6)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_0yfai")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_tqq7k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_eym61")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_Timeout"]

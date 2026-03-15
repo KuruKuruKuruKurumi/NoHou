@@ -1,0 +1,72 @@
+[gd_scene load_steps=7 format=3 uid="uid://c5aoryuajtpha"]
+
+[ext_resource type="Script" path="res://scripts/gaem.gd" id="1_gf8go"]
+[ext_resource type="Texture2D" uid="uid://dlrhulpox8mv" path="res://media/burnthismomentgame.png" id="2_vpa0r"]
+[ext_resource type="Script" path="res://scripts/move.gd" id="3_rq53f"]
+[ext_resource type="Texture2D" uid="uid://be47n4rtknerv" path="res://icon.svg" id="4_4264b"]
+[ext_resource type="Script" path="res://scripts/fps.gd" id="5_2knuv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8su6k"]
+size = Vector2(75, 83)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_gf8go")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1922.0
+offset_bottom = 1082.0
+texture = ExtResource("2_vpa0r")
+metadata/_edit_lock_ = true
+
+[node name="Button" type="Button" parent="."]
+offset_left = 1628.0
+offset_top = 956.0
+offset_right = 1665.0
+offset_bottom = 987.0
+text = "bak"
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["Player"]]
+position = Vector2(754, 925)
+script = ExtResource("3_rq53f")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+position = Vector2(25.55, -1.40001)
+scale = Vector2(0.616406, 0.6625)
+texture = ExtResource("4_4264b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(25.5, -1)
+shape = SubResource("RectangleShape2D_8su6k")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(1850, 1035)
+transform = Transform2D(1, 0, 0, 1, 1850, 1035)
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_2knuv")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+metadata/_edit_use_anchors_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(61, 61, 1414, 59, 1412, 1022, 58, 1023, 61, 61, 1, 62, 0, 1083, 1470, 1082, 1473, 1, -2, -3, 2, 61)
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_Timeout"]
+[connection signal="pressed" from="Button" to="." method="flee"]

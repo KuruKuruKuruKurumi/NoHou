@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://cjiw7gne2fort"]
+
+[ext_resource type="Script" path="res://scripts/boss2.gd" id="1_qctig"]
+[ext_resource type="Texture2D" uid="uid://v8vc1wirs84f" path="res://media/misuzu1.png" id="1_r72ew"]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_qctig")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_r72ew")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(10, -47, -12, -55, -26, -51, -40, -41, -44, -37, -48, -27, -47, -7, -42, 4, -52, 25, -65, 34, -59, 40, -38, 39, -46, 45, -31, 50, -22, 52, -13, 54, -3, 45, 11, 49, 25, 47, 50, 53, 73, 46, 66, 38, 39, 28, 30, 9, 28, -41, 21, -46)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.12
+autostart = true
+
+[node name="score" type="Timer" parent="."]
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="score" to="." method="_on_score_timeout"]

@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://q6s27u3yclbu"]
+
+[ext_resource type="Texture2D" uid="uid://bgr74nxep8c6w" path="res://media/reimu.png" id="1_du4eq"]
+[ext_resource type="Script" path="res://scripts/boss3.gd" id="1_nhbwa"]
+
+[node name="Area2D" type="Area2D"]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_nhbwa")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("1_du4eq")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(20, -103, 15, -98, 11, -86, 10, -85, 4, -90, -8, -90, -16, -88, -15, -82, -18, -78, -18, -75, -21, -73, -21, -79, -33, -84, -35, -78, -33, -74, -32, -63, -39, -63, -45, -60, -48, -52, -45, -44, -46, -41, -64, -53, -70, -62, -67, -68, -69, -83, -74, -91, -79, -94, -86, -97, -94, -97, -101, -94, -106, -89, -110, -85, -114, -78, -115, -73, -115, -70, -110, -61, -102, -54, -90, -49, -92, -47, -91, -45, -88, -44, -72, -49, -57, -37, -55, -36, -59, -33, -80, -26, -86, -15, -84, -12, -63, 3, -49, 2, -42, 1, -36, 2, -23, 7, -19, 6, -10, -4, -9, 0, -5, 0, -8, 13, -6, 14, -1, 15, -6, 18, -9, 26, -38, 37, -40, 49, -45, 51, -46, 57, -42, 58, -42, 62, -33, 71, -65, 64, -75, 71, -80, 92, -76, 99, -70, 100, -65, 95, -64, 87, -44, 86, -35, 91, -28, 90, -15, 79, -13, 82, -29, 97, -46, 115, -51, 142, -48, 149, -40, 150, -34, 143, -30, 134, -31, 120, -6.48428, 95.398, 0, 93, 8, 82, 20, 86, 53, 83, 53, 78, 69, 62, 65, 51, 60, 48, 51, 35, 53, 27, 47, 17, 53, 11, 58, 9, 52, -2, 48, -3, 41, -12, 46, -16, 39, -25, 33, -30, 40, -34, 41, -44, 34, -56, 41, -68, 43, -71, 32, -79, 41, -86, 29, -100)
+
+[node name="dual" type="Timer" parent="."]
+
+[node name="dual2" type="Timer" parent="."]
+
+[node name="expanders" type="Timer" parent="."]
+wait_time = 0.25
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 7.27
+autostart = true
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Node2D2" type="Node2D" parent="."]
+
+[node name="Node2D3" type="Node2D" parent="."]
+
+[node name="score" type="Timer" parent="."]
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="dual" to="." method="_on_dual_timeout"]
+[connection signal="timeout" from="dual2" to="." method="_on_dual2_timeout"]
+[connection signal="timeout" from="expanders" to="." method="_on_expanders_timeout"]
+[connection signal="timeout" from="Timer" to="." method="change"]
+[connection signal="timeout" from="score" to="." method="_on_score_timeout"]

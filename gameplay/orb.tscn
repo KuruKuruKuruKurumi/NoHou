@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://defh5gnehfcpc"]
+
+[ext_resource type="Texture2D" uid="uid://bg6ybmdtaa603" path="res://media/orb.png" id="1_0ij7s"]
+[ext_resource type="Script" path="res://scripts/orb.gd" id="1_5w2iu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sfb2b"]
+radius = 26.0768
+
+[node name="Area2D" type="Area2D"]
+top_level = true
+scale = Vector2(1.8, 1.8)
+script = ExtResource("1_5w2iu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_0ij7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_sfb2b")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3 uid="uid://bnsdmygklgl8s"]
+
+[ext_resource type="Texture2D" uid="uid://cixwyxyjx2dmk" path="res://media/meek.png" id="1_bolnr"]
+[ext_resource type="Script" path="res://scripts/boss4.gd" id="1_p34g3"]
+[ext_resource type="Texture2D" uid="uid://cuh7rlwn68fqf" path="res://media/gear2.png" id="3_6xpk0"]
+[ext_resource type="AudioStream" uid="uid://dnn0ekdg4ps0y" path="res://media/audio/hd-stardust-crusaders-za-warudo_1.ogg" id="4_bt6fi"]
+
+[sub_resource type="Curve" id="Curve_4bjoq"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.274074, 0.868132), -1.29209, -1.29209, 0, 0, Vector2(0.57037, 0.230769), -1.48352, -1.48352, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_j5eiw"]
+curve = SubResource("Curve_4bjoq")
+
+[sub_resource type="Curve" id="Curve_ft0vu"]
+_data = [Vector2(0, 0.230769), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_hmkmt"]
+curve = SubResource("Curve_ft0vu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ia244"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 160.0
+initial_velocity_max = 480.0
+angular_velocity_min = 60.0
+angular_velocity_max = 180.0
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -2.23517e-06
+radial_accel_max = -2.23517e-06
+scale_max = 2.4
+scale_curve = SubResource("CurveTexture_hmkmt")
+alpha_curve = SubResource("CurveTexture_j5eiw")
+
+[node name="Area2D" type="Area2D"]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_p34g3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_bolnr")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(77, -80, 78, 77, -77, 79, -78, -81)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 6.0
+autostart = true
+
+[node name="TS" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="gearParticles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 16
+process_material = SubResource("ParticleProcessMaterial_ia244")
+texture = ExtResource("3_6xpk0")
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.75
+randomness = 0.24
+fixed_fps = 60
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+visible = false
+color = Color(1, 0.772549, 0.988235, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_bt6fi")
+
+[node name="score" type="Timer" parent="."]
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="group"]
+[connection signal="timeout" from="TS" to="." method="_on_ts_timeout"]
+[connection signal="timeout" from="score" to="." method="_on_score_timeout"]

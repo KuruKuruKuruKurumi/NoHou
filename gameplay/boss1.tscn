@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://cr3b858rhkllw"]
+
+[ext_resource type="Script" path="res://scripts/boss1.gd" id="1_i7dg3"]
+[ext_resource type="Texture2D" uid="uid://8r4je8afswws" path="res://media/map-of-france-1290790_1280.webp" id="2_illg7"]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_i7dg3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_illg7")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(1, -62, -6, -61, -7, -59, -7, -50, -19, -44, -21, -40, -31, -39, -32, -43, -39, -43, -33, -29, -62, -29, -62, -20, -41, -11, -31, 4, -33, 41, -16, 47, -14, 45, -5, 48, -2, 51, 6, 49, 6, 43, 9, 39, 16, 37, 32, 43, 33, 41, 55, 50, 56, 56, 59, 62, 61, 63, 64, 53, 63, 48, 63, 43, 62, 47, 60, 46, 57, 48, 56, 50, 34, 41, 38, 41, 41.7856, 35.9525, 46, 34, 47, 29, 41, 27, 40.679, 22.8276, 42, 21, 40.4294, 19.5819, 40.1671, 16.1719, 43, 13, 39.6372, 9.28311, 42, 6, 38, 0, 32, 4, 37.7164, -7.43287, 41, -10, 41, -14, 44, -12, 46, -14, 46.4151, -20.8552, 50, -30, 52, -33, 50, -34, 22.1571, -47.0514, 22, -49, 20, -47, 16, -47, 16, -52, 11.2875, -51.7126, 11, -54, 8.19769, -54.8023, 7, -58, 5, -58)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="spinBullet" type="Timer" parent="."]
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="score" type="Timer" parent="."]
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="spinBullet" to="." method="_on_spin_bullet_timeout"]
+[connection signal="timeout" from="score" to="." method="_on_score_timeout"]

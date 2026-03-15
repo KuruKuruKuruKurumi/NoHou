@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dl0pvg46hd6pa"]
+
+[ext_resource type="Script" path="res://scripts/gun.gd" id="1_cpi8u"]
+[ext_resource type="Texture2D" uid="uid://cl5c5ojsofwhu" path="res://media/Osu!_Logo_2016.svg.png" id="2_f1ivv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_305vp"]
+radius = 18.0
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_cpi8u")
+
+[node name="Osu!Logo2016_svg" type="Sprite2D" parent="."]
+position = Vector2(1.42109e-14, 5.96046e-08)
+scale = Vector2(0.035, 0.035)
+texture = ExtResource("2_f1ivv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_305vp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

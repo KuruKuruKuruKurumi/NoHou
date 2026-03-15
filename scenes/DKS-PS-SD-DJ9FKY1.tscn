@@ -1,0 +1,119 @@
+[gd_scene load_steps=6 format=3 uid="uid://os2lto4jqrfp"]
+
+[ext_resource type="Texture2D" uid="uid://br4i0hpbwm1a5" path="res://media/burnthismoment.jpg" id="1_5pykw"]
+[ext_resource type="Script" path="res://scripts/keyChange.gd" id="1_85c2r"]
+[ext_resource type="PackedScene" uid="uid://d2x668g3fxl87" path="res://scenes/k_button.tscn" id="3_svg5u"]
+[ext_resource type="Script" path="res://scripts/fps.gd" id="4_uh8wb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7otkt"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_85c2r")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_5pykw")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 907.0
+offset_right = 147.0
+offset_bottom = 938.0
+text = "Back"
+
+[node name="titre" type="Label" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 756.0
+offset_top = 51.0
+offset_right = 1204.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 88
+text = "Key Config"
+
+[node name="titre2" type="Label" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 321.0
+offset_top = 99.0
+offset_right = 1605.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 88
+text = "_________________________________"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 235.0
+offset_right = 1572.0
+offset_bottom = 909.0
+theme_override_constants/separation = 72
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7otkt")
+
+[node name="kButton" parent="VBoxContainer" instance=ExtResource("3_svg5u")]
+layout_mode = 2
+
+[node name="kButton2" parent="VBoxContainer" instance=ExtResource("3_svg5u")]
+layout_mode = 2
+nom = "th_right"
+
+[node name="kButton3" parent="VBoxContainer" instance=ExtResource("3_svg5u")]
+layout_mode = 2
+nom = "th_up"
+
+[node name="kButton4" parent="VBoxContainer" instance=ExtResource("3_svg5u")]
+layout_mode = 2
+nom = "th_down"
+
+[node name="kButton5" parent="VBoxContainer" instance=ExtResource("3_svg5u")]
+layout_mode = 2
+nom = "th_slow"
+
+[node name="kButton6" parent="VBoxContainer" instance=ExtResource("3_svg5u")]
+layout_mode = 2
+nom = "th_shoot"
+
+[node name="kButton7" parent="VBoxContainer" instance=ExtResource("3_svg5u")]
+layout_mode = 2
+nom = "th_pause"
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7otkt")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(1850, 1030)
+transform = Transform2D(1, 0, 0, 1, 1850, 1030)
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_uh8wb")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Button" to="." method="flee"]

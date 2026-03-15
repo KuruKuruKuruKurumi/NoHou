@@ -1,0 +1,207 @@
+[gd_scene load_steps=14 format=3 uid="uid://c5aoryuajtpha"]
+
+[ext_resource type="Script" path="res://scripts/gaem.gd" id="1_gf8go"]
+[ext_resource type="Script" path="res://scripts/theWorld.gd" id="1_hnpwg"]
+[ext_resource type="Texture2D" uid="uid://cbn5mstxrejy5" path="res://media/burnthismomentpause.jpg" id="2_bj081"]
+[ext_resource type="Texture2D" uid="uid://dlrhulpox8mv" path="res://media/burnthismomentgame.png" id="2_vpa0r"]
+[ext_resource type="Script" path="res://scripts/move.gd" id="3_rq53f"]
+[ext_resource type="Script" path="res://scripts/HUD.gd" id="3_rstp4"]
+[ext_resource type="Script" path="res://scripts/fps.gd" id="5_2knuv"]
+[ext_resource type="Texture2D" uid="uid://btm2xb4w8d42t" path="res://media/6mAixBq.png" id="5_vw8v5"]
+[ext_resource type="Script" path="res://scripts/borderDespawn.gd" id="7_dmmfj"]
+[ext_resource type="Texture2D" uid="uid://ckjoi03aqjkob" path="res://media/image (1).png" id="8_6lk7x"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yral5"]
+radius = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxvtv"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dul7"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="Node2D" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_hnpwg")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Control" type="Control" parent="CanvasLayer2"]
+top_level = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/Control"]
+layout_mode = 0
+offset_right = 1919.0
+offset_bottom = 1081.0
+texture = ExtResource("2_bj081")
+
+[node name="Label" type="Label" parent="CanvasLayer2/Control"]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 78.0
+offset_right = 1085.0
+offset_bottom = 166.0
+theme_override_font_sizes/font_size = 64
+text = "Paused"
+
+[node name="Label2" type="Label" parent="CanvasLayer2/Control"]
+layout_mode = 0
+offset_left = 647.0
+offset_top = 111.0
+offset_right = 1304.0
+offset_bottom = 199.0
+theme_override_font_sizes/font_size = 64
+text = "_______________________"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer2/Control"]
+layout_mode = 0
+offset_left = 763.0
+offset_top = 350.0
+offset_right = 1187.0
+offset_bottom = 969.0
+theme_override_constants/separation = 120
+
+[node name="Button" type="Button" parent="CanvasLayer2/Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Resume"
+
+[node name="Button2" type="Button" parent="CanvasLayer2/Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Retry"
+
+[node name="Button3" type="Button" parent="CanvasLayer2/Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Title"
+
+[node name="Label3" type="Label" parent="CanvasLayer2/Control"]
+layout_mode = 0
+offset_left = 433.0
+offset_top = 990.0
+offset_right = 986.0
+offset_bottom = 1018.0
+theme_override_font_sizes/font_size = 18
+text = "Note: Pausing/Unpausing has a 3 second coolddown"
+
+[node name="Node2D" type="Node2D" parent="."]
+process_mode = 1
+script = ExtResource("1_gf8go")
+
+[node name="Timer" type="Timer" parent="Node2D"]
+wait_time = 0.333
+autostart = true
+
+[node name="scoreIncrement" type="Timer" parent="Node2D"]
+autostart = true
+
+[node name="TextureRect" type="TextureRect" parent="Node2D"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_vpa0r")
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D"]
+offset_left = 1483.0
+offset_top = 74.0
+offset_right = 1851.0
+offset_bottom = 415.0
+script = ExtResource("3_rstp4")
+
+[node name="HS" type="Label" parent="Node2D/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Highscore: 0"
+
+[node name="Score" type="Label" parent="Node2D/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Score: 0"
+
+[node name="Lives" type="Label" parent="Node2D/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Lives: 5"
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Node2D" groups=["Player"]]
+position = Vector2(754, 925)
+script = ExtResource("3_rq53f")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Node2D/CharacterBody2D"]
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("8_6lk7x")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/CharacterBody2D"]
+position = Vector2(1.14441e-05, 1.44243e-05)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("5_vw8v5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/CharacterBody2D"]
+shape = SubResource("CircleShape2D_yral5")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D"]
+script = ExtResource("7_dmmfj")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Node2D/StaticBody2D"]
+polygon = PackedVector2Array(49, 47, 1427, 45, 1423, 1030, 49, 1036, 49, 47, -373, 85, -385, 1337, 1907, 1356, 1881, -365, -379, -371, -355, 122)
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="Node2D"]
+offset_left = 20.0
+offset_top = 1040.0
+offset_right = 188.0
+offset_bottom = 1063.0
+theme_override_colors/font_color = Color(0.252028, 0.252028, 0.252028, 1)
+text = "remember to smile"
+
+[node name="ProgressBar" type="ProgressBar" parent="Node2D"]
+offset_left = 79.0
+offset_top = 71.0
+offset_right = 1398.0
+offset_bottom = 78.0
+theme_override_styles/background = SubResource("StyleBoxFlat_dxvtv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7dul7")
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Node2D"]
+visible = false
+offset_left = 80.0
+offset_top = 90.0
+offset_right = 166.0
+offset_bottom = 113.0
+text = "Literally France"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(1850, 1030)
+transform = Transform2D(1, 0, 0, 1, 1850, 1030)
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_2knuv")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="CanvasLayer2/Control/VBoxContainer/Button" to="." method="resume"]
+[connection signal="pressed" from="CanvasLayer2/Control/VBoxContainer/Button2" to="." method="retry"]
+[connection signal="pressed" from="CanvasLayer2/Control/VBoxContainer/Button3" to="." method="title"]
+[connection signal="timeout" from="Node2D/Timer" to="Node2D" method="_on_Timer_Timeout"]
+[connection signal="timeout" from="Node2D/scoreIncrement" to="Node2D" method="scoreTimerThing"]

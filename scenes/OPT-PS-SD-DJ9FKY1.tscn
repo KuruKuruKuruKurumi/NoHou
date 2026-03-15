@@ -1,0 +1,189 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4txmsxjmyxkb"]
+
+[ext_resource type="Script" path="res://scripts/OPT.gd" id="1_2f7j8"]
+[ext_resource type="Texture2D" uid="uid://br4i0hpbwm1a5" path="res://media/burnthismoment.jpg" id="2_8hm2l"]
+[ext_resource type="Script" path="res://scripts/fps.gd" id="3_nv2ar"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_2f7j8")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_8hm2l")
+
+[node name="titre" type="Label" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 788.0
+offset_top = 51.0
+offset_right = 1154.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 88
+text = "Options"
+
+[node name="titre2" type="Label" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 321.0
+offset_top = 99.0
+offset_right = 1605.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 88
+text = "_________________________________"
+
+[node name="back" type="Button" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 48.0
+offset_top = 1015.0
+offset_right = 123.0
+offset_bottom = 1046.0
+text = "whitecat"
+
+[node name="Lives" type="Label" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 583.0
+offset_top = 298.0
+offset_right = 762.0
+offset_bottom = 387.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 63
+text = "Lives"
+
+[node name="1" type="Button" parent="."]
+z_index = 2
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 0
+offset_left = 829.0
+offset_top = 296.0
+offset_right = 893.0
+offset_bottom = 391.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 63
+text = "1"
+
+[node name="2" type="Button" parent="."]
+z_index = 2
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 0
+offset_left = 942.0
+offset_top = 293.0
+offset_right = 1006.0
+offset_bottom = 388.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 63
+text = "2"
+
+[node name="3" type="Button" parent="."]
+z_index = 2
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 0
+offset_left = 1051.0
+offset_top = 288.0
+offset_right = 1115.0
+offset_bottom = 383.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 63
+text = "3"
+
+[node name="4" type="Button" parent="."]
+z_index = 2
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 0
+offset_left = 1159.0
+offset_top = 292.0
+offset_right = 1223.0
+offset_bottom = 387.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 63
+text = "4"
+
+[node name="5" type="Button" parent="."]
+z_index = 2
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 0
+offset_left = 1270.0
+offset_top = 293.0
+offset_right = 1334.0
+offset_bottom = 388.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 63
+text = "5"
+
+[node name="fps" type="Label" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 585.0
+offset_top = 425.0
+offset_right = 1169.0
+offset_bottom = 514.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 63
+text = "Toggle FPS Counter"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+offset = Vector2(1020, 465)
+scale = Vector2(4, 4)
+transform = Transform2D(4, 0, 0, 4, 1020, 465)
+
+[node name="CheckButton" type="CheckButton" parent="CanvasLayer2"]
+offset_left = 1.25
+offset_top = -17.0
+offset_right = 88.25
+offset_bottom = 21.0
+button_pressed = true
+
+[node name="keyConfig" type="Button" parent="."]
+layout_mode = 0
+offset_left = 586.0
+offset_top = 555.0
+offset_right = 1139.0
+offset_bottom = 650.0
+theme_override_font_sizes/font_size = 63
+text = "Key Configuration"
+
+[node name="restore" type="Button" parent="."]
+layout_mode = 0
+offset_left = 568.0
+offset_top = 687.0
+offset_right = 1121.0
+offset_bottom = 782.0
+theme_override_font_sizes/font_size = 63
+text = "Restore Defaults"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(1850, 1030)
+transform = Transform2D(1, 0, 0, 1, 1850, 1030)
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_nv2ar")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+
+[connection signal="pressed" from="back" to="." method="flee"]
+[connection signal="pressed" from="1" to="." method="I"]
+[connection signal="pressed" from="2" to="." method="II"]
+[connection signal="pressed" from="3" to="." method="III"]
+[connection signal="pressed" from="4" to="." method="IV"]
+[connection signal="pressed" from="5" to="." method="V"]
+[connection signal="toggled" from="CanvasLayer2/CheckButton" to="." method="_onToggle"]
+[connection signal="pressed" from="keyConfig" to="." method="DKS"]
+[connection signal="pressed" from="restore" to="." method="resetForStairs"]

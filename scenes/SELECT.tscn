@@ -1,0 +1,232 @@
+[gd_scene load_steps=9 format=3 uid="uid://l3k4rcoxvmkc"]
+
+[ext_resource type="Script" path="res://scripts/SELECT.gd" id="1_omxgx"]
+[ext_resource type="Texture2D" uid="uid://br4i0hpbwm1a5" path="res://media/burnthismoment.jpg" id="2_p4q6k"]
+[ext_resource type="Texture2D" uid="uid://dinfpr6hgvjsq" path="res://media/anormal.png" id="3_iy7gu"]
+[ext_resource type="Script" path="res://scripts/fps.gd" id="3_qpmhg"]
+[ext_resource type="Texture2D" uid="uid://btn5qrrfgusxx" path="res://media/ahard.png" id="4_pr8rp"]
+[ext_resource type="Texture2D" uid="uid://qb27qhncui2o" path="res://media/ainsane.png" id="5_4v2qw"]
+[ext_resource type="Texture2D" uid="uid://dj1fth7dq3gjr" path="res://media/aexd.png" id="6_k402l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lbd02"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_omxgx")
+
+[node name="titre" type="Label" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 620.0
+offset_top = 51.0
+offset_right = 1279.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 88
+text = "Select Difficulty"
+
+[node name="titre2" type="Label" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 321.0
+offset_top = 99.0
+offset_right = 1605.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 88
+text = "_________________________________"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_p4q6k")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 275.0
+offset_right = 1720.0
+offset_bottom = 875.0
+theme_override_constants/separation = 40
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("3_iy7gu")
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_pr8rp")
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_4v2qw")
+
+[node name="TextureRect5" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("6_k402l")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 591.0
+offset_right = 519.0
+offset_bottom = 836.0
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Normal"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "- For Casuals
+- 1 HP Mobs
+- 1 Boss"
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = SubResource("StyleBoxEmpty_lbd02")
+
+[node name="Button2" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Start"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 627.0
+offset_top = 591.0
+offset_right = 908.0
+offset_bottom = 836.0
+
+[node name="Label" type="Label" parent="VBoxContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Hard"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label2" type="Label" parent="VBoxContainer2"]
+layout_mode = 2
+text = "- For A Challenge
+- 2 HP Mobs
+- 2 Bosses"
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = SubResource("StyleBoxEmpty_lbd02")
+
+[node name="Button3" type="Button" parent="VBoxContainer2"]
+layout_mode = 2
+text = "Start"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 1016.0
+offset_top = 591.0
+offset_right = 1297.0
+offset_bottom = 836.0
+
+[node name="Label" type="Label" parent="VBoxContainer3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Insane"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer3"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label2" type="Label" parent="VBoxContainer3"]
+layout_mode = 2
+text = "- For The Dedicated
+- 3 HP Mobs
+- 3 Bosses"
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer3"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = SubResource("StyleBoxEmpty_lbd02")
+
+[node name="Button4" type="Button" parent="VBoxContainer3"]
+layout_mode = 2
+text = "Start"
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 1405.0
+offset_top = 591.0
+offset_right = 1686.0
+offset_bottom = 836.0
+
+[node name="Label" type="Label" parent="VBoxContainer4"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Lunatic"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer4"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label2" type="Label" parent="VBoxContainer4"]
+layout_mode = 2
+text = "- ???
+- 3 HP Mobs
+- 4 Bosses"
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer4"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = SubResource("StyleBoxEmpty_lbd02")
+
+[node name="Button5" type="Button" parent="VBoxContainer4"]
+layout_mode = 2
+text = "Start"
+
+[node name="bak" type="Button" parent="."]
+custom_minimum_size = Vector2(75, 40)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 980.0
+offset_right = 155.0
+offset_bottom = 1020.0
+theme_override_font_sizes/font_size = 26
+text = "Back"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(1850, 1030)
+transform = Transform2D(1, 0, 0, 1, 1850, 1030)
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_qpmhg")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+
+[connection signal="pressed" from="VBoxContainer/Button2" to="." method="jup"]
+[connection signal="pressed" from="VBoxContainer2/Button3" to="." method="jup1"]
+[connection signal="pressed" from="VBoxContainer3/Button4" to="." method="jup2"]
+[connection signal="pressed" from="VBoxContainer4/Button5" to="." method="jup3"]
+[connection signal="pressed" from="bak" to="." method="flee"]

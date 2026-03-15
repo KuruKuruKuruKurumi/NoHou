@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bbo45gbq4w8ch"]
+
+[ext_resource type="Texture2D" uid="uid://cvja5my1rf6lo" path="res://media/artworks-lyB6B0ITMi4rywSd-gcj8aA-t500x500.jpg" id="1_pbtse"]
+[ext_resource type="Script" path="res://scripts/retry.gd" id="2_j4jjo"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_j4jjo")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(1920, 1080)
+offset_left = -15.0
+offset_top = -362.0
+offset_right = 3380.0
+offset_bottom = 1594.0
+texture = ExtResource("1_pbtse")
+stretch_mode = 4

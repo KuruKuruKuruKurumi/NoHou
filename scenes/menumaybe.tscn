@@ -1,0 +1,96 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmos1dqthwwrv"]
+
+[ext_resource type="Script" path="res://scripts/lmaothisaintgonnawork.gd" id="1_e4tbw"]
+[ext_resource type="Script" path="res://scripts/fps.gd" id="2_itewl"]
+[ext_resource type="Texture2D" uid="uid://bpuptmu1m8e41" path="res://media/burnthismomentedit.png" id="3_iysgq"]
+[ext_resource type="Texture2D" uid="uid://b2us1mbv8v2si" path="res://media/Capture.PNG" id="4_uixgf"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1924.0
+offset_bottom = 1078.0
+script = ExtResource("1_e4tbw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(1850, 1030)
+transform = Transform2D(1, 0, 0, 1, 1850, 1030)
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_itewl")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_iysgq")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 338.0
+offset_top = 145.0
+offset_right = 657.0
+offset_bottom = 251.0
+theme_override_font_sizes/font_size = 42
+text = "Western Reality"
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 223.0
+offset_right = 788.0
+offset_bottom = 924.0
+texture = ExtResource("4_uixgf")
+
+[node name="Play" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 333.0
+offset_right = 1414.0
+offset_bottom = 399.0
+theme_override_font_sizes/font_size = 42
+text = "Play"
+
+[node name="Scores" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1029.0
+offset_top = 441.0
+offset_right = 1414.0
+offset_bottom = 507.0
+theme_override_font_sizes/font_size = 42
+text = "Scores"
+
+[node name="Options" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1035.0
+offset_top = 545.0
+offset_right = 1418.0
+offset_bottom = 615.0
+theme_override_font_sizes/font_size = 42
+text = "Options"
+
+[node name="Exit" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1032.0
+offset_top = 662.0
+offset_right = 1411.0
+offset_bottom = 730.0
+theme_override_font_sizes/font_size = 42
+text = "Exit"
+
+[connection signal="pressed" from="Play" to="." method="select"]
+[connection signal="pressed" from="Scores" to="." method="scores"]
+[connection signal="pressed" from="Options" to="." method="opt"]
+[connection signal="pressed" from="Exit" to="." method="exit"]

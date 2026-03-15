@@ -1,0 +1,88 @@
+[gd_scene load_steps=3 format=3 uid="uid://djojj0u2ixo6u"]
+
+[ext_resource type="Script" path="res://scripts/M1LLI0N PP.gd" id="1_lu0yf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gsk4t"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1919.0
+offset_bottom = 1081.0
+script = ExtResource("1_lu0yf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="num" type="Label" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "NUM"
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gsk4t")
+
+[node name="namae" type="Label" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(277, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "NAME"
+
+[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gsk4t")
+
+[node name="score" type="Label" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(333, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "SCORE"
+
+[node name="VSeparator3" type="VSeparator" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gsk4t")
+
+[node name="stage" type="Label" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "STAGE"
+
+[node name="VSeparator4" type="VSeparator" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gsk4t")
+
+[node name="diff" type="Label" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "DIFF"
+
+[node name="VSeparator5" type="VSeparator" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gsk4t")
+
+[node name="date" type="Label" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "DATE"
+
+[node name="VSeparator6" type="VSeparator" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gsk4t")
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Delete"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button" to="." method="deleteScore"]

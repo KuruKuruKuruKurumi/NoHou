@@ -1,0 +1,82 @@
+[gd_scene load_steps=4 format=3 uid="uid://l3k4rcoxvmkc"]
+
+[ext_resource type="Script" path="res://scripts/SELECT.gd" id="1_omxgx"]
+[ext_resource type="Texture2D" uid="uid://br4i0hpbwm1a5" path="res://media/burnthismoment.jpg" id="2_p4q6k"]
+[ext_resource type="Script" path="res://scripts/fps.gd" id="3_qpmhg"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_omxgx")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_p4q6k")
+
+[node name="bak" type="Button" parent="."]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 1007.0
+offset_right = 116.0
+offset_bottom = 1038.0
+text = "asdasd"
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 599.0
+offset_right = 230.0
+offset_bottom = 630.0
+text = "111111"
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 402.0
+offset_top = 605.0
+offset_right = 465.0
+offset_bottom = 636.0
+text = "222222"
+
+[node name="Button4" type="Button" parent="."]
+layout_mode = 0
+offset_left = 671.0
+offset_top = 605.0
+offset_right = 734.0
+offset_bottom = 636.0
+text = "333333"
+
+[node name="Button5" type="Button" parent="."]
+layout_mode = 0
+offset_left = 968.0
+offset_top = 611.0
+offset_right = 1022.0
+offset_bottom = 642.0
+text = "44444"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(1850, 1030)
+transform = Transform2D(1, 0, 0, 1, 1850, 1030)
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_qpmhg")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+
+[connection signal="pressed" from="bak" to="." method="flee"]
+[connection signal="pressed" from="Button2" to="." method="jup"]
+[connection signal="pressed" from="Button3" to="." method="jup1"]
+[connection signal="pressed" from="Button4" to="." method="jup2"]
+[connection signal="pressed" from="Button5" to="." method="jup3"]
